@@ -1,45 +1,37 @@
-# Лаунчер «Ламповый» (Minecraft 26.2 + Fabric)
+# CMLauncher
 
-Две части:
-- `launcher/` — программа-лаунчер (Electron): ник, кнопка «Играть», моды вкл/выкл, онлайн сервера.
-- `mod/` — мод для игры: в главном меню вместо «Одиночная игра» появляется «Играть на сервер».
+Лаунчер Minecraft 26.2 + Fabric для сервера: ник, кнопка «Играть», вкл/выкл модов, онлайн сервера, каталог модов Modrinth и CurseForge.
 
-## 1. Настрой под себя
-Открой `launcher/config.js` и впиши `serverAddress` (адрес твоего сервера), название, ссылки VK и сайта.
+## Требования
+- Windows
+- Node.js (LTS)
 
-## 2. Собери мод (нужен JDK 25)
-```
-cd mod
-gradle wrapper --gradle-version 9.5.1     # один раз, если стоит Gradle
-./gradlew build                           # на Windows: gradlew.bat build
-```
-Готовый файл: `mod/build/libs/lampovy-menu-1.0.0.jar`.
-Скопируй его в `launcher/bundled-mods/` и назови **lampovy-menu.jar**.
+## Сборка
+1. Установи зависимости:
 
-Если Gradle нет: сгенерируй пустой проект на https://fabricmc.net/develop/template (Minecraft 26.2),
-в нём будет gradlew. Затем скопируй в него папку `src/` из `mod/`.
-
-## 3. Запусти лаунчер (нужен Node.js)
-```
-cd launcher
 npm install
-npm start          # запустить для проверки
-npm run build      # собрать установщик .exe (папка dist/)
+
+2. Проверь лаунчер без сборки:
+
+npm start
+
+3. Собери установщик:
+
+npm run build
+
+Готовый файл появится в папке `dist\`: `CMLauncher Setup <версия>.exe`.
+
+## Перед сборкой
+- В `config.js` укажи `serverAddress`, `serverName` и ссылки.
+- Папка `bundled-mods/` должна лежать рядом с `package.json`, иначе сборка упадёт. Туда кладутся `.jar`-файлы модов, которых нет на Modrinth. Обязательный мод `CML-menu.jar` тоже должен быть там.
+- В `mods-catalog.json` укажи моды сборки.
+
+## Обновления лаунчера
+В `config.js` укажи адрес последнего релиза на GitHub:
+```js
+updateUrl: 'https://api.github.com/repos/1matde1/CMLAUNCHER/releases/latest',
 ```
-Первый запуск «Играть» скачивает Java, Minecraft 26.2, Fabric и моды — это несколько минут.
-Игра хранится в `%APPDATA%\.lampovy` (папка игры — кнопка внизу слева в лаунчере).
+Чтобы выпустить версию: поменяй `version` в `package.json`, собери установщик, создай релиз с тегом `v<версия>` и прикрепи exe. Тег должен совпадать с версией.
 
-## Как добавлять моды
-Правь `launcher/mods-catalog.json`:
-- с Modrinth: `"source": { "modrinth": "slug-мода" }` (берётся последняя версия под 26.2)
-- свой jar: положи в `bundled-mods/` и укажи `"source": { "bundled": "имя.jar" }`
-- прямая ссылка: `"source": { "url": "https://...", "sha1": "..." }`
-
-`"required": true` — мод нельзя выключить; `"default": false` — по умолчанию выключен.
-Чтобы менять моды без пересборки лаунчера, выложи этот файл на сайт и укажи ссылку в `catalogUrl`.
-
-## Важно про ник
-Ник в лаунчере задаётся игроком сам (офлайн-режим), поэтому на сервере должно быть
-`online-mode=false` в `server.properties`. Без этого сервер не пустит игроков.
-
-Фон: положи картинку в `launcher/renderer/assets/bg.jpg`.
+## Ник и сервер
+Ник задаётся в лаунчере, авторизации нет. На сервере в `server.properties` должно быть `online-mode=false`.
