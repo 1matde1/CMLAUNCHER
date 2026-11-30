@@ -1,0 +1,247 @@
+{
+  "mods": [
+    {
+      "id": "fabric-api",
+      "name": "Fabric API",
+      "description": "Базовая библиотека для работы модов",
+      "required": true,
+      "source": {
+        "modrinth": "fabric-api"
+      }
+    },
+    {
+      "id": "CMLauncher",
+      "name": "CMLauncher",
+      "description": "Что-то важное..",
+      "required": true,
+      "source": {
+        "bundled": "CML-menu.jar"
+      }
+    },
+    {
+      "id": "cloth-config",
+      "name": "Cloth Config API",
+      "description": "Библиотека экранов настроек",
+      "required": true,
+      "source": {
+        "modrinth": "cloth-config"
+      }
+    },
+    {
+      "id": "forge-config-api-port",
+      "name": "Forge Config API Port",
+      "description": "Порт системы настроек для модов",
+      "required": true,
+      "source": {
+        "modrinth": "forge-config-api-port"
+      }
+    },
+    {
+      "id": "player-animation-library",
+      "name": "Player Animation Library",
+      "description": "Библиотека анимаций игрока (нужна для Emotecraft)",
+      "required": true,
+      "source": {
+        "modrinth": "player-animation-library"
+      }
+    },
+    {
+      "id": "pufferfish-attributes",
+      "name": "Pufferfish's Attributes",
+      "description": "Дополнительные характеристики персонажа",
+      "required": true,
+      "source": {
+        "modrinth": "attributes"
+      }
+    },
+    {
+      "id": "pufferfish-skills",
+      "name": "Pufferfish's Skills",
+      "description": "Система навыков и умений",
+      "required": true,
+      "source": {
+        "modrinth": "skills"
+      }
+    },
+    {
+      "id": "adventurer-skills",
+      "name": "Adventurer Skills",
+      "description": "Дерево навыков и прокачки",
+      "required": true,
+      "source": {
+        "modrinth": "adventurer-skills-pufferfishs-skills"
+      }
+    },
+    {
+      "id": "better-than-mending",
+      "name": "Better Than Mending",
+      "description": "Улучшение зачарования «Починка»",
+      "required": true,
+      "source": {
+        "modrinth": "better-than-mending"
+      }
+    },
+    {
+      "id": "buildpaste",
+      "name": "BuildPaste - Instant Structures",
+      "description": "Копирование и вставка построек",
+      "required": true,
+      "source": {
+        "modrinth": "buildpaste"
+      }
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "description": "Новый движок отрисовки, заметно больше FPS",
+      "default": true,
+      "source": {
+        "modrinth": "sodium"
+      }
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "description": "Оптимизирует игровую логику и физику",
+      "default": true,
+      "source": {
+        "modrinth": "lithium"
+      }
+    },
+    {
+      "id": "ferrite-core",
+      "name": "FerriteCore",
+      "description": "Заметно снижает потребление оперативной памяти",
+      "default": true,
+      "source": {
+        "modrinth": "ferrite-core"
+      }
+    },
+    {
+      "id": "immediatelyfast",
+      "name": "ImmediatelyFast",
+      "description": "Ускоряет отрисовку интерфейса и сущностей",
+      "default": true,
+      "source": {
+        "modrinth": "immediatelyfast"
+      }
+    },
+    {
+      "id": "entityculling",
+      "name": "Entity Culling",
+      "description": "Не отрисовывает существ и блоки за стенами",
+      "default": true,
+      "source": {
+        "modrinth": "entityculling"
+      }
+    },
+    {
+      "id": "moreculling",
+      "name": "More Culling",
+      "description": "Улучшает отсечение невидимых граней блоков",
+      "default": true,
+      "source": {
+        "modrinth": "moreculling"
+      }
+    },
+    {
+      "id": "dynamic-fps",
+      "name": "Dynamic FPS",
+      "description": "Снижает нагрузку, когда окно игры свёрнуто",
+      "default": true,
+      "source": {
+        "modrinth": "dynamic-fps"
+      }
+    },
+    {
+      "id": "c2me-fabric",
+      "name": "Concurrent Chunk Management Engine",
+      "description": "Ускоряет загрузку и генерацию чанков",
+      "default": true,
+      "source": {
+        "modrinth": "c2me-fabric"
+      }
+    },
+    {
+      "id": "appleskin",
+      "name": "AppleSkin",
+      "description": "Показывает насыщение и восстановление голода",
+      "default": true,
+      "source": {
+        "modrinth": "appleskin"
+      }
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "description": "Показывает информацию о блоке или мобе при наведении",
+      "default": true,
+      "source": {
+        "modrinth": "jade"
+      }
+    },
+    {
+      "id": "language-reload",
+      "name": "Language Reload",
+      "description": "Ускоряет смену языка в настройках игры",
+      "default": true,
+      "source": {
+        "modrinth": "language-reload"
+      }
+    },
+    {
+      "id": "mouse-tweaks",
+      "name": "Mouse Tweaks",
+      "description": "Удобное управление предметами в инвентаре",
+      "default": true,
+      "source": {
+        "modrinth": "mouse-tweaks"
+      }
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items (JEI)",
+      "description": "Просмотр предметов и рецептов крафта",
+      "default": true,
+      "source": {
+        "modrinth": "jei"
+      }
+    },
+    {
+      "id": "patpat",
+      "name": "PatPat",
+      "description": "Возможность гладить мобов и других игроков",
+      "default": true,
+      "source": {
+        "modrinth": "patpat"
+      }
+    },
+    {
+      "id": "voicechat",
+      "name": "Simple Voice Chat",
+      "description": "Голосовой чат прямо в игре (включает API для других модов)",
+      "required": true,
+      "source": {
+        "bundled": "voicechat-fabric-2.6.27+26.2.jar"
+      }
+    },
+    {
+      "id": "emotecraft",
+      "name": "Emotecraft",
+      "description": "Эмоции и жесты персонажа",
+      "default": true,
+      "source": {
+        "modrinth": "emotecraft"
+      }
+    },
+    {
+      "id": "modmenu",
+      "name": "Mod Menu",
+      "description": "Список установленных модов прямо в игре",
+      "default": false,
+      "source": {
+        "modrinth": "modmenu"
+      }
+    }
+  ]
+}

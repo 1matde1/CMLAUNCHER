@@ -1,0 +1,27 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('api', {
+  getState: () => ipcRenderer.invoke('state:get'),
+  setNickname: (n) => ipcRenderer.invoke('nick:set', n),
+  setRam: (mb) => ipcRenderer.invoke('ram:set', mb),
+  setJvm: (args) => ipcRenderer.invoke('jvm:set', args),
+  setVersion: (v) => ipcRenderer.invoke('version:set', v),
+  toggleMod: (id, on) => ipcRenderer.invoke('mod:toggle', id, on),
+  ping: () => ipcRenderer.invoke('ping'),
+  play: () => ipcRenderer.invoke('play'),
+  openFolder: () => ipcRenderer.invoke('folder:open'),
+  searchContent: (a) => ipcRenderer.invoke('content:search', a),
+  installContent: (a) => ipcRenderer.invoke('content:install', a),
+  setUi: (ui) => ipcRenderer.invoke('ui:set', ui),
+  setCfKey: (k) => ipcRenderer.invoke('cf:setKey', k),
+  checkUpdate: () => ipcRenderer.invoke('update:check'),
+  installUpdate: () => ipcRenderer.invoke('update:install'),
+  openLink: (which) => ipcRenderer.invoke('link:open', which),
+  listInstalled: () => ipcRenderer.invoke('installed:list'),
+  toggleInstalled: (f, t, on) => ipcRenderer.invoke('installed:toggle', f, t, on),
+  removeInstalled: (f, t) => ipcRenderer.invoke('installed:remove', f, t),
+  minimize: () => ipcRenderer.send('win:min'),
+  maximize: () => ipcRenderer.send('win:max'),
+  close: () => ipcRenderer.send('win:close'),
+  on: (channel, cb) => ipcRenderer.on(channel, (_e, data) => cb(data)),
+});

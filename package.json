@@ -1,0 +1,47 @@
+{
+  "name": "cmlauncher",
+  "version": "1.0.0",
+  "description": "Лаунчер сервера ClassikMine",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "ru.lampovy.launcher",
+    "productName": "CMLauncher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "config.js",
+      "mods-catalog.json",
+      "icon.ico",
+      "src/**",
+      "renderer/**"
+    ],
+    "extraResources": [
+      {
+        "from": "bundled-mods",
+        "to": "bundled-mods"
+      },
+      {
+        "from": "bundled-game",
+        "to": "bundled-game"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    }
+  },
+  "allowScripts": {
+    "electron@39.8.10": true
+  }
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.modrinth.com https://media.forgecdn.net">
+  <title>CMLAUNCHER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <div class="brand"><span class="logo" id="logo">C</span><b id="brandName">CMLauncher</b></div>
+    <div class="crumb" id="pageTitle">Главная</div>
+    <div class="tb-right">
+      <div class="online" id="onlineChip"><i></i><span><b id="online">—</b> <em id="onlineUnit">игр.</em></span></div>
+      <button class="win-btn" id="min" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button class="win-btn" id="max" aria-label="Развернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+      <button class="win-btn danger" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="rail">
+    <button class="rail-btn on" data-page="home" title="Главная" aria-label="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></button>
+    <button class="rail-btn" data-page="browse" title="Каталог" aria-label="Каталог"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></button>
+    <button class="rail-btn" data-page="instance" title="Моя сборка" aria-label="Моя сборка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M10 4v16M14 5l5 15"/></svg></button>
+    <hr>
+    <button class="rail-btn inst" data-page="instance" tabindex="-1" aria-hidden="true"><span class="avatar" id="railAvatar">C</span></button>
+    <div class="rail-foot">
+      <button class="rail-btn" id="btnFolder" title="Открыть папку игры" aria-label="Открыть папку игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></button>
+      <button class="rail-btn" id="btnSettings" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+      <button class="rail-btn" id="btnProfile" title="Сменить ник" aria-label="Сменить ник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"/></svg></button>
+    </div>
+  </nav>
+
+  <main class="content">
+    <section class="page on" id="page-home">
+      <h1 class="welcome" id="welcome">Добро пожаловать!</h1>
+      <h2 class="section-title">Продолжить игру</h2>
+      <div class="card jump">
+        <span class="avatar" id="avatar">C</span>
+        <div class="jump-info">
+          <strong id="title"></strong>
+          <div class="meta"><span>Fabric <span class="tagVer"></span></span><span class="tagState">Готов к запуску</span></div>
+        </div>
+        <button class="btn primary play"><i class="bar"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v15l13-7.5-13-7.5Z"/></svg><span class="playLabel">Играть</span></button>
+        <button class="btn" data-go="instance">Открыть</button>
+      </div>
+      <h2 class="section-title"><button data-go="browse">Популярное на Modrinth ›</button></h2>
+      <div class="tiles" id="popular"><p class="hint">Загрузка…</p></div>
+      <h2 class="section-title">О сервере</h2>
+      <div class="card"><p class="desc" id="desc"></p></div>
+    </section>
+
+    <section class="page" id="page-instance">
+      <div class="inst-head">
+        <span class="avatar big" id="instAvatar">C</span>
+        <div class="jump-info">
+          <h1 id="instName"></h1>
+          <div class="meta"><span>Fabric <span class="tagVer"></span></span><span class="tagState">Готов к запуску</span></div>
+        </div>
+        <button class="btn primary big play"><i class="bar"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v15l13-7.5-13-7.5Z"/></svg><span class="playLabel">Играть</span></button>
+        <button class="btn square" id="instSettings" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+        <button class="btn square" id="instFolder" aria-label="Папка игры" title="Папка игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></button>
+      </div>
+      <div class="toolbar">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="modQuery" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск по модам"></label>
+        <button class="btn primary" data-go="browse">Добавить контент</button>
+      </div>
+      <div class="pills" id="modFilter">
+        <button class="on" data-filter="all">Все</button><button data-filter="on">Включённые</button><button data-filter="optional">Необязательные</button>
+      </div>
+      <p class="hint">Изменения вступят в силу при следующем запуске игры.</p>
+      <div class="table">
+        <div class="thead"><span id="modCount">Моды</span><span>Вкл.</span></div>
+        <ul class="list" id="modList"></ul>
+      </div>
+    </section>
+
+    <section class="page" id="page-browse">
+      <div class="pills" id="cType"><button class="on" data-value="mod">Моды</button><button data-value="resourcepack">Ресурспаки</button></div>
+      <div class="toolbar">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="cQuery" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Поиск"></label>
+        <select class="field" id="cSource" aria-label="Источник"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+      </div>
+      <p class="hint" id="cVer"></p>
+      <p class="err" id="cErr"></p>
+      <p class="ok" id="cInfo"></p>
+      <ul class="list results" id="cList"></ul>
+      <div class="center"><button class="btn" id="cMore" hidden>Показать ещё</button></div>
+    </section>
+  </main>
+
+  <aside class="panel">
+    <div class="block">
+      <h3>Играет как</h3>
+      <button class="account" id="nickChip"><span class="avatar small" id="nickAvatar">?</span><span><strong id="navNick">Указать ник</strong><small id="nickLine">Ник не указан</small></span></button>
+    </div>
+    <div class="block">
+      <h3>Сообщество</h3>
+      <p class="hint">Новости и поддержка сервера</p>
+      <div class="stack"><button class="btn" id="vk">Telegram</button><button class="btn" id="site">Сайт</button></div>
+    </div>
+    <div class="block">
+      <h3>Лаунчер</h3>
+      <p class="hint" id="updHint">Проверка обновлений…</p>
+      <div class="stack"><button class="btn" id="btnUpdate" disabled>Обновлений нет</button></div>
+      <span class="ver" id="ver"></span>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<dialog id="dlgSettings">
+  <div class="dlg-head"><h3>Настройки</h3><button class="win-btn" id="settingsClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-body">
+    <div class="tabs" id="settingsTabs">
+      <button class="on" data-pane="look">Оформление</button><button data-pane="java">Java и память</button><button data-pane="game">Игра</button><button data-pane="api">CurseForge</button>
+    </div>
+    <div class="panes">
+      <div class="pane on" id="pane-look">
+      <div class="card">
+        <h3>Оформление</h3>
+        <div class="row-set">
+          <span>Тема</span>
+          <div class="seg" id="themeSeg">
+            <button data-theme="light">Светлая</button>
+            <button data-theme="dark">Тёмная</button>
+          </div>
+        </div>
+        <div class="row-set">
+          <span>Акцентный цвет</span>
+          <div class="accent">
+            <div class="swatches" id="swatches"></div>
+            <input type="color" id="accentInput" aria-label="Свой цвет">
+            <button class="btn small" id="accentReset">Сбросить</button>
+          </div>
+        </div>
+      </div>
+
+      </div>
+      <div class="pane" id="pane-java">
+      <div class="card">
+        <div class="field-head"><h3>Оперативная память</h3><b id="ramVal"></b></div>
+        <input type="range" id="ram" min="1024" step="512">
+        <div class="scale"><span>1 ГБ</span><span id="ramMax"></span></div>
+        <p class="hint">Для сборки с модами обычно хватает 4–6 ГБ.</p>
+      </div>
+
+      <div class="card">
+        <h3>JVM-аргументы</h3>
+        <p class="hint">Всегда включены:</p>
+        <div class="chips" id="baseJvm"></div>
+        <p class="hint spaced">Дополнительные (по одному флагу на строку):</p>
+        <textarea class="field" id="jvmArgs" rows="3" spellcheck="false" placeholder="-XX:+UseG1GC&#10;-Xmn1G"></textarea>
+        <p class="err" id="jvmErr"></p>
+        <p class="hint">Память (<code>-Xmx</code>, <code>-Xms</code>) задаётся ползунком. Сохраняется автоматически.</p>
+        <div class="btn-row">
+          <button class="btn small" id="jvmDefaults">Рекомендуемые</button>
+          <button class="btn small" id="jvmReset">Очистить</button>
+        </div>
+      </div>
+
+      </div>
+      <div class="pane" id="pane-game">
+      <div class="card">
+        <h3>Папка игры</h3>
+        <button class="btn" id="openFolder">Открыть папку игры</button>
+      </div>
+      </div>
+      <div class="pane" id="pane-api">
+      <div class="card">
+        <h3>API-ключ CurseForge</h3>
+        <input class="field" id="cfKey" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ключ с console.curseforge.com">
+        <p class="err" id="cfErr"></p>
+        <p class="hint">Нужен только для поиска и установки через CurseForge.</p>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgProfile">
+  <h3>Твой ник</h3>
+  <p class="hint">Так тебя увидят на сервере. 3–16 символов: латиница, цифры и _</p>
+  <input class="field" id="nickInput" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Например, Steve_2026">
+  <p class="err" id="nickErr"></p>
+  <div class="btn-row end">
+    <button class="btn" id="nickCancel">Отмена</button>
+    <button class="btn primary" id="nickSave">Сохранить</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
